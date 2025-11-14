@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Inscrição para Workshop de Desenvolvimento Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Formulário de Inscrição para Workshop de Desenvolvimento Web</h1>
+
+    <!-- O atributo method define como os dados serão enviados (POST é mais seguro). 
+         O action pode ser fictício, mas precisa existir -->
+    <form method="POST" action="https://exemplo.com/inscricao">
+
+        <!-- Campo de texto para nome completo -->
+        <label for="nome">Nome Completo:</label>
+        <input type="text" id="nome" name="nome" required maxlength="80" placeholder="Digite seu nome completo">
+        <!-- required impede envio sem preencher; maxlength limita tamanho -->
+
+        <!-- Campo de texto para cidade -->
+        <label for="cidade">Cidade:</label>
+        <input type="text" id="cidade" name="cidade" required maxlength="50" placeholder="Sua cidade">
+
+        <!-- Campo de e-mail com regex para validação -->
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" 
+               required
+               pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+               placeholder="exemplo@email.com">
+        <!-- 
+            pattern adiciona uma camada extra de verificação mesmo além da validação nativa do HTML5.
+            Esta expressão regular garante:
+            - nome@dominio.extensão
+        -->
+
+        <!-- Campo de telefone com regex brasileira -->
+        <label for="telefone">Telefone:</label>
+        <input type="tel" id="telefone" name="telefone" required
+               placeholder="(11) 98765-4321"
+               pattern="^\(\d{2}\)\s?\d{4,5}-\d{4}$">
+        <!-- 
+            Regex aceita formatos:
+            (XX) XXXX-XXXX  ou  (XX) XXXXX-XXXX
+        -->
+
+        <!-- Área de texto para comentários adicionais -->
+        <label for="comentarios">Comentários adicionais:</label>
+        <textarea id="comentarios" name="comentarios" rows="4" maxlength="300" placeholder="Digite observações se desejar..."></textarea>
+
+        <!-- Lista suspensa para faixa etária -->
+        <label for="idade">Faixa Etária:</label>
+        <select id="idade" name="idade" required>
+            <option value="">Selecione...</option>
+            <option value="15-18">15 a 18 anos</option>
+            <option value="19-24">19 a 24 anos</option>
+            <option value="25-35">25 a 35 anos</option>
+            <option value="36-50">36 a 50 anos</option>
+            <option value="50+">Acima de 50 anos</option>
+        </select>
+
+        <!-- Seleção de área de interesse -->
+        <label for="area">Área de interesse:</label>
+        <select id="area" name="area" required>
+            <option value="">Selecione...</option>
+            <option value="frontend">Desenvolvimento Front-end</option>
+            <option value="backend">Desenvolvimento Back-end</option>
+            <option value="fullstack">Full Stack</option>
+            <option value="design">UI/UX Design</option>
+        </select>
+
+        <!-- Botões de rádio (apenas uma opção pode ser selecionada) -->
+        <p>Turno Preferencial:</p>
+        <label><input type="radio" name="turno" value="manha" required> Manhã</label>
+        <label><input type="radio" name="turno" value="tarde"> Tarde</label>
+        <label><input type="radio" name="turno" value="noite"> Noite</label>
+
+        <!-- Checkbox (pode marcar mais de um) -->
+        <p>Tópicos de Interesse:</p>
+        <label><input type="checkbox" name="topicos" value="html"> HTML</label>
+        <label><input type="checkbox" name="topicos" value="css"> CSS</label>
+        <label><input type="checkbox" name="topicos" value="javascript"> JavaScript</label>
+        <label><input type="checkbox" name="topicos" value="react"> React</label>
+
+        <!-- Upload de arquivo -->
+        <label for="documento">Documento de Identidade (PDF ou imagem):</label>
+        <input type="file" id="documento" name="documento" required accept=".pdf, .jpg, .jpeg, .png">
+
+        <!-- Botão de envio -->
+        <button type="submit">Enviar Inscrição</button>
+
+    </form>
+
+</body>
+</html>
